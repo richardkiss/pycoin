@@ -218,7 +218,8 @@ class MessageSigner(object):
         s = from_bytes_32(sig[33 : 33 + 32])
 
         # first byte encodes a bits we need to know about the point used in signature
-        if not (27 <= first < 35):
+        # Check for allowed values of the Recovery ID (recID) as defined BIP-0137:
+        if not (27 <= first <= 42):
             raise EncodingError("First byte out of range")
 
         # NOTE: The first byte encodes the "recovery id", or "recid" which is a 3-bit values
