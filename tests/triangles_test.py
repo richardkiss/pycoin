@@ -26,7 +26,9 @@ class TrianglesTest(unittest.TestCase):
     def test_key_formats(self):
         for compressed in (False, True):
             key = self.tri.keys.private(1, is_compressed=compressed)
-            expected = b"\xc1" + (1).to_bytes(32, "big") + (b"\x01" if compressed else b"")
+            expected = (
+                b"\xc1" + (1).to_bytes(32, "big") + (b"\x01" if compressed else b"")
+            )
             self.assertEqual(a2b_hashed_base58(key.wif()), expected)
             self.assertEqual(self.tri.parse.wif(key.wif()).address(), key.address())
         root = self.tri.keys.bip32_seed(bytes(range(16)))
@@ -38,7 +40,9 @@ class TrianglesTest(unittest.TestCase):
     def test_signed_message_header(self):
         data = b"\x1aTriangles Signed Message:\n\x03TRI"
         digest = hashlib.sha256(hashlib.sha256(data).digest()).digest()
-        self.assertEqual(self.tri.msg.hash_for_signing("TRI"), int.from_bytes(digest, "big"))
+        self.assertEqual(
+            self.tri.msg.hash_for_signing("TRI"), int.from_bytes(digest, "big")
+        )
 
     def test_no_bitcoin_transactions(self):
         with self.assertRaises(NotImplementedError):
